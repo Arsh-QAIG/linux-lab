@@ -1,0 +1,14 @@
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Handle(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = b"<h1>Hello from the Python app</h1>"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+if __name__ == "__main__":
+    ThreadingHTTPServer(("127.0.0.1", 8000), Handle).serve_forever()
